@@ -9,7 +9,7 @@ PENDING_REVIEW = "PENDING_REVIEW"
 # Route any mention of a covered decision area, even an informational question.
 _RULES = {
     "Lending and credit": re.compile(
-        r"\b(?:loans?|mortgages?|lend(?:ing)?|credit(?:worthiness| scores?| limits?|"
+        r"\b(?:loans?|mortgages?|overdrafts?|lend(?:ing)?|credit(?:worthiness| scores?| limits?|"
         r" applications?| eligibility| lines?| decisions?))\b", re.I
     ),
     "Employment decisions": re.compile(
