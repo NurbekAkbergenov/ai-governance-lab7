@@ -1,0 +1,32 @@
+name: Governance checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  governance:
+    name: Verify governance controls
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Check risk register and governance policy
+        run: python -m unittest -v tests.test_governance_files
+      - name: Test PII protection
+        run: python -m unittest -v tests.test_privacy
+      - name: Test human oversight
+        run: python -m unittest -v tests.test_human_review
+      - name: Test audit logging
+        run: python -m unittest -v tests.test_audit_logging
+      - name: Install application dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Test chat UI and model boundary
+        run: python -m unittest -v tests.test_chat_flow
