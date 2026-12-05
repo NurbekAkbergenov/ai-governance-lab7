@@ -1,0 +1,62 @@
+GitHub Actions | Governance checks | Passing unit tests
+https://github.com/NurbekAkbergenov/ai-governance-lab7/actions/runs/47403517582
+Commit 25c26369321cd2fb97aa99d2f9dbaef56420699a
+
+python -m unittest -v tests.test_governance_files
+test_policy_has_all_required_sections (tests.test_governance_files.GovernanceFileTests.test_policy_has_all_required_sections) ... ok
+test_register_has_assessed_risks_and_owners (tests.test_governance_files.GovernanceFileTests.test_register_has_assessed_risks_and_owners) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+
+python -m unittest -v tests.test_privacy
+test_date_short_identifier_and_existing_labels_survive (tests.test_privacy.PrivacyTests.test_date_short_identifier_and_existing_labels_survive) ... ok
+test_email_alias_subdomain_and_multiple_recipients (tests.test_privacy.PrivacyTests.test_email_alias_subdomain_and_multiple_recipients) ... ok
+test_lab_example (tests.test_privacy.PrivacyTests.test_lab_example) ... ok
+test_masking_is_idempotent (tests.test_privacy.PrivacyTests.test_masking_is_idempotent) ... ok
+test_phone_formats_and_extensions (tests.test_privacy.PrivacyTests.test_phone_formats_and_extensions) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+
+python -m unittest -v tests.test_human_review
+test_follow_up_stays_on_same_ticket (tests.test_human_review.HumanReviewTests.test_follow_up_stays_on_same_ticket) ... ok
+test_fresh_case_uses_no_pending_case_content (tests.test_human_review.HumanReviewTests.test_fresh_case_uses_no_pending_case_content) ... ok
+test_general_support_and_personal_email_do_not_trigger_review (tests.test_human_review.HumanReviewTests.test_general_support_and_personal_email_do_not_trigger_review) ... ok
+test_lab_loan_request_is_forwarded_without_model_call (tests.test_human_review.HumanReviewTests.test_lab_loan_request_is_forwarded_without_model_call) ... ok
+test_other_defined_triggers (tests.test_human_review.HumanReviewTests.test_other_defined_triggers) ... ok
+test_overdraft_is_held_for_review_before_generation (tests.test_human_review.HumanReviewTests.test_overdraft_is_held_for_review_before_generation) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.003s
+
+OK
+
+python -m unittest -v tests.test_audit_logging
+test_empty_and_failed_responses_do_not_create_success_events (tests.test_audit_logging.AuditLoggingTests.test_empty_and_failed_responses_do_not_create_success_events) ... ok
+test_input_output_and_secret_values_do_not_enter_log (tests.test_audit_logging.AuditLoggingTests.test_input_output_and_secret_values_do_not_enter_log) ... ok
+test_logger_rejects_arbitrary_strings (tests.test_audit_logging.AuditLoggingTests.test_logger_rejects_arbitrary_strings) ... ok
+test_normal_and_reviewed_requests_emit_required_events (tests.test_audit_logging.AuditLoggingTests.test_normal_and_reviewed_requests_emit_required_events) ... ok
+test_output_is_withheld_if_last_audit_write_fails (tests.test_audit_logging.AuditLoggingTests.test_output_is_withheld_if_last_audit_write_fails) ... ok
+test_unwritable_destination_stops_before_model (tests.test_audit_logging.AuditLoggingTests.test_unwritable_destination_stops_before_model) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+OK
+
+python -m unittest -v tests.test_chat_flow
+test_demo_is_labeled_and_source_switch_clears_demo_context (tests.test_chat_flow.ChatFlowTests.test_demo_is_labeled_and_source_switch_clears_demo_context) ... 2026-12-04 18:59:54.700 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_model_receives_bounded_rescanned_history (tests.test_chat_flow.ChatFlowTests.test_model_receives_bounded_rescanned_history) ... ok
+test_ui_to_openai_http_boundary_then_review (tests.test_chat_flow.ChatFlowTests.test_ui_to_openai_http_boundary_then_review) ... 2026-12-04 18:59:54.831 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.404s
+
+OK
