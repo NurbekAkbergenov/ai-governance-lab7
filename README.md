@@ -2,6 +2,17 @@
 
 I adapted Streamlit’s chatbot to answer general support questions and route sensitive requests to a simulated human review queue. Every turn passes through the same privacy, oversight, and audit controls. A local demo lets the class exercise the full workflow without an API key.
 
+## Recorded results
+
+| Demonstration | Observed result | Evidence |
+| --- | --- | --- |
+| Original and modified apps | The original opens with an API key prompt. In the modified app, a receipt request displays `[EMAIL]` and `[PHONE]`. A subsequent loan question creates a `PENDING_REVIEW` ticket. | [Original screenshot](evidence/original-chatbot.png), [Modified screenshot](evidence/governed-conversation.png) |
+| Audit trail | The two turns produced seven events. The review event has the same request ID as the ticket shown in the screenshot. | [Audit records from the demonstration](evidence/demo-audit.jsonl) |
+| Passing GitHub Actions run | All 22 tests passed, covering 2 document checks, 5 privacy tests, 6 oversight tests, 6 audit tests, and 3 chat integration tests. | [Hosted run](https://github.com/NurbekAkbergenov/ai-governance-lab7/actions/runs/47403517582), [CI screenshot](evidence/ci-success.png), [Test output screenshot](evidence/ci-unit-tests.png), [Test log excerpt](evidence/ci-tests.txt) |
+| Expected failure | An earlier rule missed “overdraft.” The test expected zero model calls and observed one. The oversight step exited with code 1. Adding the term to the lending rule makes the same test pass. | [Hosted failure](https://github.com/NurbekAkbergenov/ai-governance-lab7/actions/runs/47403519930), [Failed step](evidence/ci-expected-failure.png), [Assertion and exit code](evidence/ci-failure.txt) |
+
+The application screenshot uses the scripted offline responder. The integration test exercises the OpenAI client with a local HTTP fixture and verifies the serialized request. Both demonstrations use fictional customer details.
+
 ## Original application
 
 The original `streamlit_app.py` takes a chat message, appends it to Streamlit session state, and passes the full list of user and assistant messages to `client.chat.completions.create`. The API key authenticates the call. The provider receives the text of the conversation. The UI streams the model’s output directly to the browser and saves it to the transcript. A contact detail can therefore be transmitted again on every follow-up. Any request can reach the model, including a request to make a lending decision. [Original application at commit 57a7f68](https://github.com/streamlit/chatbot-template/blob/57a7f68c988426b96878ecd662bf92d34a606c12/streamlit_app.py)
